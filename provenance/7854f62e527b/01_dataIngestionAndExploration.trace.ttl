@@ -1,0 +1,471 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr010/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_7854f62e527b_01_dataIngestionAndExploration
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion and Exploration"@en ;
+    pplan:correspondsToStep res:dataIngestionAndExploration ;
+    prov:startedAtTime "2026-12-11T23:27:57+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T23:27:58+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.984375"^^xsd:decimal ;
+    prov:used res:exec_7854f62e527b_carFeaturesCSV_file ;
+    prov:wasAssociatedWith res:student_a, res:exec_7854f62e527b_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    rdfs:comment "Step Summary: Loads the raw dataset from data.csv into raw_car_data (triggering automatic schema and statistical profiling), inspects data types, missing values, exact duplicates, summary statistics, category distributions, and Pearson correlations with MSRP, generates a 4-panel diagnostic EDA figure, and documents key findings, data quality issues, bias risks, and preparation plans (2a-2g)."@en ;
+    rdfs:comment "2a - Attributes & Semantics: 11,914 records and 16 attributes (8 numeric, 8 categorical/text). Target variable is MSRP (Manufacturer's Suggested Retail Price in USD). Predictors cover technical engine specs (Engine HP in hp, Engine Cylinders, Engine Fuel Type), fuel economy (city mpg and highway MPG in miles per gallon), vehicle configuration (Year 1990-2017, Transmission Type, Driven_Wheels, Number of Doors, Vehicle Size, Vehicle Style), and brand/market metadata (Make: 48 brands, Model: 915 models, Market Category: 71 combinations, Popularity index)."@en ;
+    rdfs:comment "2b - Statistical Properties & Correlations: Target MSRP is strongly right-skewed (mean $40,594.74 vs. median $29,995.00, std $60,109.10, IQR $21,000.00-$42,231.25, min $2,000.00, max $2,065,902.00). Numeric predictors show wide ranges: Engine HP (mean 249.39, median 227.00, range 55-1,001 hp) and Year (mean 2010.38, median 2015, range 1990-2017). Strongest linear correlations with MSRP are Engine HP (r = 0.662), Engine Cylinders (r = 0.531), and Year (r = 0.228), while fuel efficiency correlates negatively (highway MPG r = -0.160, city mpg r = -0.158)."@en ;
+    rdfs:comment "2c - Data Quality Issues: (1) Missing values occur in Market Category (3,742 rows / 31.41%), Engine HP (69 / 0.58%), Engine Cylinders (30 / 0.25%), Number of Doors (6 / 0.05%), and Engine Fuel Type (3 / 0.03%). (2) 715 exact duplicate rows (6.00%) inflate sample counts and risk train-test leakage if not deduplicated prior to splitting. (3) Domain anomalies: Over 1,200 pre-2001 entries sit at an artificial $2,000 MSRP floor; Engine Cylinders = 0 reflects electric vehicles (EVs) rather than errors; and extreme MPG values (highway MPG up to 354, city mpg up to 137) represent EV MPGe ratings that distort combustion fuel-economy scales."@en ;
+    rdfs:comment "2d - Visual Exploration & Rationale: Four diagnostic plots were generated to guide preprocessing and modeling: (1) Raw MSRP histogram reveals extreme right-skewness with a long tail up to $2.07M, showing why standard MSE loss would be dominated by luxury outliers; (2) log10(MSRP) histogram was plotted to check whether a log-transformation normalizes the target—confirming an approximately bell-shaped distribution around 10^4.48 (~$30k) plus a distinct secondary spike at log10(2000) = 3.30; (3) Engine HP vs. MSRP scatter plot visualizes the strongest predictor (r = 0.662), revealing a non-linear exponential price curve and fanning heteroscedasticity at high horsepower (>500 hp); (4) Top 12 Makes bar chart quantifies severe class imbalance across the 48 brands (Chevrolet: 1,123 vs. niche brands with <10 records)."@en ;
+    rdfs:comment "2e - Ethical & Bias Assessment: The dataset contains purely technical vehicle specifications and no personally identifiable information (PII). However, empirical counts confirm substantial representation bias (ISO/IEC 24027): mass-market brands (Chevrolet 1,123, Ford 881, VW 809) and common styles (Sedan 3,048, 4dr SUV 2,488) dominate over niche segments (e.g., Convertible SUV: 29). Additionally, Market Category is systematically missing (31.41%) for standard non-luxury vehicles (MNAR). This empirically validates our risk ratings: High likelihood/High impact for Subgroup Pricing Bias and Medium likelihood/Medium impact for Systematic Over-/Under-Pricing Bias."@en ;
+    rdfs:comment "2f - Risks & Domain Questions: Key unresolved questions for automotive domain experts: (1) Whether the $2,000 MSRP floor on 1990s vehicles represents a dataset truncation/placeholder artifact or depreciated market values, which determines if pre-2001 records should be filtered out for modern MSRP estimation; (2) Whether ultra-luxury supercars (MSRP > $500k, up to $2.07M) should be excluded as out-of-scope collector vehicles or retained via log-target modeling; (3) Whether MPGe ratings (highway MPG > 100) should be separated from conventional MPG features."@en ;
+    rdfs:comment "2g - Planned Data Preparation: (1) Deduplicate the 715 exact duplicate rows (leaving 11,199 unique rows) before splitting to prevent data leakage; (2) Address the artificial $2,000 MSRP floor and extreme outliers based on domain scoping; (3) Perform a reproducible 70/15/15 train/validation/test split; (4) Fit missing-value imputers strictly on training data (median/group imputation for Engine HP, Cylinders, Doors; mode for Fuel Type) and map missing Market Category values to an explicit 'Standard/None' category; (5) Engineer domain features (e.g., Vehicle_Age, Is_Electric flag, MPGe handling) and encode categorical features without leakage."@en ;
+    sc:codeRepository "https://github.com/hasanguenes/bi-2026-car-msrp" ;
+    sc:license <https://opensource.org/licenses/MIT> .
+
+res:exec_7854f62e527b_rawCarData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:rawCarData ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration ;
+    prov:wasDerivedFrom res:exec_7854f62e527b_carFeaturesCSV_file ;
+    prov:generatedAtTime "2026-12-11T23:27:58+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_7854f62e527b_rawCarData_records ;
+    sc:sha256 "9ab523bf56589e92506daf31fdf187d63b67231862e509bc5450d7c554520ecd" .
+
+res:exec_7854f62e527b_rawCarData_records
+    a cr:RecordSet ;
+    cr:field res:exec_7854f62e527b_rawCarData_field_Make, res:exec_7854f62e527b_rawCarData_field_Model, res:exec_7854f62e527b_rawCarData_field_Year, res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type, res:exec_7854f62e527b_rawCarData_field_Engine_HP, res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders, res:exec_7854f62e527b_rawCarData_field_Transmission_Type, res:exec_7854f62e527b_rawCarData_field_Driven_Wheels, res:exec_7854f62e527b_rawCarData_field_Number_of_Doors, res:exec_7854f62e527b_rawCarData_field_Market_Category, res:exec_7854f62e527b_rawCarData_field_Vehicle_Size, res:exec_7854f62e527b_rawCarData_field_Vehicle_Style, res:exec_7854f62e527b_rawCarData_field_highway_MPG, res:exec_7854f62e527b_rawCarData_field_city_mpg, res:exec_7854f62e527b_rawCarData_field_Popularity, res:exec_7854f62e527b_rawCarData_field_MSRP .
+
+res:exec_7854f62e527b_rawCarData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "11914"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Make
+    a cr:Field ;
+    sc:name "Make" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Make_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Make ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Make_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Make ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Model
+    a cr:Field ;
+    sc:name "Model" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Model_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Model ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Model_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Model ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "915"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Year
+    a cr:Field ;
+    sc:name "Year" ;
+    cr:dataType sc:Integer .
+
+res:exec_7854f62e527b_rawCarData_field_Year_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Year ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Year_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Year ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "28"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Year_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Year ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2010.384337753903"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Year_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Year ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "7.579739887595705"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type
+    a cr:Field ;
+    sc:name "Engine Fuel Type" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Fuel_Type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_HP
+    a cr:Field ;
+    sc:name "Engine HP" ;
+    cr:dataType sc:Float .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_HP_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_HP ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "69"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_HP_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_HP ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "356"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_HP_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_HP ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "249.38607007176023"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_HP_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_HP ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "109.19187025917206"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders
+    a cr:Field ;
+    sc:name "Engine Cylinders" ;
+    cr:dataType sc:Float .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "30"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "9"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "5.628828677213059"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Engine_Cylinders ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1.7805593482462228"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Transmission_Type
+    a cr:Field ;
+    sc:name "Transmission Type" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Transmission_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Transmission_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Transmission_Type_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Transmission_Type ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Driven_Wheels
+    a cr:Field ;
+    sc:name "Driven_Wheels" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Driven_Wheels_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Driven_Wheels ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Driven_Wheels_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Driven_Wheels ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Number_of_Doors
+    a cr:Field ;
+    sc:name "Number of Doors" ;
+    cr:dataType sc:Float .
+
+res:exec_7854f62e527b_rawCarData_field_Number_of_Doors_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Number_of_Doors ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Number_of_Doors_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Number_of_Doors ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Number_of_Doors_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Number_of_Doors ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3.4360933825999327"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Number_of_Doors_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Number_of_Doors ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.8813153865835543"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Market_Category
+    a cr:Field ;
+    sc:name "Market Category" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Market_Category_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Market_Category ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3742"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Market_Category_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Market_Category ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "71"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Size
+    a cr:Field ;
+    sc:name "Vehicle Size" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Size_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Vehicle_Size ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Size_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Vehicle_Size ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Style
+    a cr:Field ;
+    sc:name "Vehicle Style" ;
+    cr:dataType sc:Text .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Style_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Vehicle_Style ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Vehicle_Style_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Vehicle_Style ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "16"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_highway_MPG
+    a cr:Field ;
+    sc:name "highway MPG" ;
+    cr:dataType sc:Integer .
+
+res:exec_7854f62e527b_rawCarData_field_highway_MPG_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_highway_MPG ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_highway_MPG_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_highway_MPG ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "59"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_highway_MPG_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_highway_MPG ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "26.637485311398354"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_highway_MPG_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_highway_MPG ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.863000766979432"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_city_mpg
+    a cr:Field ;
+    sc:name "city mpg" ;
+    cr:dataType sc:Integer .
+
+res:exec_7854f62e527b_rawCarData_field_city_mpg_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_city_mpg ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_city_mpg_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_city_mpg ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "69"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_city_mpg_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_city_mpg ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "19.73325499412456"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_city_mpg_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_city_mpg ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.987798160299246"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Popularity
+    a cr:Field ;
+    sc:name "Popularity" ;
+    cr:dataType sc:Integer .
+
+res:exec_7854f62e527b_rawCarData_field_Popularity_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Popularity ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Popularity_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Popularity ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "48"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Popularity_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Popularity ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1554.9111969111968"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_Popularity_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_Popularity ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1441.855346627462"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_MSRP
+    a cr:Field ;
+    sc:name "MSRP" ;
+    cr:dataType sc:Integer .
+
+res:exec_7854f62e527b_rawCarData_field_MSRP_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_MSRP ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_MSRP_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_MSRP ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6049"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_MSRP_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_MSRP ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "40594.737032063116"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
+res:exec_7854f62e527b_rawCarData_field_MSRP_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_7854f62e527b_rawCarData_field_MSRP ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "60109.1036036543"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_7854f62e527b_01_dataIngestionAndExploration .
+
