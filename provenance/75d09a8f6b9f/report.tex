@@ -1,0 +1,535 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Car Features and MSRP}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12536869}\country{}}
+\author{Student B}
+\affiliation{\department{Student ID 12229237}\country{}}
+\renewcommand{\shortauthors}{Student A and Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{75d09a8f6b9f}. The run executed 5 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Car Features and MSRP (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12536869) and Student B (12229237), group 010 \\
+Run & \texttt{75d09a8f6b9f} \\
+Execution bundle & \texttt{provenance/\allowbreak{}75d09a8f6b9f/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (5,850 triples) \\
+Generated & 2026-12-11 22:46:56+01:00 \\
+Git commit & \texttt{3d24c1fe\allowbreak{}a900ac79\allowbreak{}0d93cbfa\allowbreak{}5d39fa6e\allowbreak{}bcc0f728} \\
+Environment & Python 3.13.5 on Windows-11-10.0.26300-SP0 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Ingestion and Exploration \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Data Cleaning and Splitting, Feature Engineering and Encoding \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Improve Pricing Consistency and Customer Trust}
+\begin{itemize}
+\item High Reference Price Alignment of 80\% or higher (measured by Listing Price Alignment Rate): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict Vehicle MSRP via Regression}
+\begin{itemize}
+\item Coefficient of Determination R2 of 85\% or higher (measured by Test Set R2 Score): \emph{not evaluated}
+\item Prediction Error Within 15\% for at Least 80\% of Test Vehicles (measured by Predictions Within 15 Percent Error): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Subgroup Pricing Bias Across Vehicle Segments}, impact High, likelihood High
+\begin{itemize}
+\item Low Error Disparity Across Vehicle Subgroups (measured by Subgroup Accuracy Disparity): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Systematic Over- or Under-Pricing Bias}, impact Medium, likelihood Medium
+\begin{itemize}
+\item Balanced Prediction Error Direction (measured by Share of Over-Predictions): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{Car Features CSV}
+Public dataset containing 11,914 US vehicle records across 16 features (e.g., Make, Model, Year, Engine HP, Transmission Type, Vehicle Style, City/Highway MPG) for model years 1990–2017, with Manufacturer's Suggested Retail Price (MSRP in USD) as the target variable. Source:~\cite{data:carFeaturesCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: Car Features CSV}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}carFeaturesCSV} \\
+URL & \url{https://www.kaggle.com/datasets/CooperUnion/cardataset} \\
+File & \texttt{data.\allowbreak{}csv} \\
+Size & 1475504 B, 11,914 rows, 16 columns \\
+SHA-256 & \texttt{26e39d3e\allowbreak{}902246d0\allowbreak{}1a93ae39\allowbreak{}0f51129a\allowbreak{}288079ae\allowbreak{}fad2cb32\allowbreak{}92751a26\allowbreak{}2ffd62d8} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:carFeaturesCSV} \emph{Car Features CSV}. Dataset. \url{https://www.kaggle.com/datasets/CooperUnion/cardataset}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 22:46:48 & -- & data.csv $\rightarrow$ -- \\
+Data Ingestion and Exploration & Data Understanding & Student A & 22:46:48 & 0.7344 & data.csv $\rightarrow$ raw\_\allowbreak{}car\_\allowbreak{}data \\
+Data Cleaning and Splitting & Data Preparation & Student B & 22:46:50 & 0.07812 & raw\_\allowbreak{}car\_\allowbreak{}data $\rightarrow$ raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data \\
+Feature Engineering and Encoding & Data Preparation & Student B & 22:46:51 & 0.1094 & raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data $\rightarrow$ prepared\_\allowbreak{}test\_\allowbreak{}data, prepared\_\allowbreak{}train\_\allowbreak{}data, prepared\_\allowbreak{}validation\_\allowbreak{}data \\
+Compile results & Results & -- & 22:46:56 & 0 & raw\_\allowbreak{}car\_\allowbreak{}data, raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data, prepared\_\allowbreak{}test\_\allowbreak{}data, prepared\_\allowbreak{}train\_\allowbreak{}data, prepared\_\allowbreak{}validation\_\allowbreak{}data $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion and Exploration}] Step Summary: Loads the raw dataset from data.csv into raw\_car\_data (triggering automatic schema and statistical profiling), inspects data types, missing values, exact duplicates, summary statistics, category distributions, and Pearson correlations with MSRP, generates a 4-panel diagnostic EDA figure, and documents key findings, data quality issues, bias risks, and preparation plans (2a-2g). \newline 2a - Attributes \& Semantics: 11,914 records and 16 attributes (8 numeric, 8 categorical/text). Target variable is MSRP (Manufacturer's Suggested Retail Price in USD). Predictors cover technical engine specs (Engine HP in hp, Engine Cylinders, Engine Fuel Type), fuel economy (city mpg and highway MPG in miles per gallon), vehicle configuration (Year 1990-2017, Transmission Type, Driven\_Wheels, Number of Doors, Vehicle Size, Vehicle Style), and brand/market metadata (Make: 48 brands, Model: 915 models, Market Category: 71 combinations, Popularity index). \newline 2b - Statistical Properties \& Correlations: Target MSRP is strongly right-skewed (mean \$40,594.74 vs. median \$29,995.00, std \$60,109.10, IQR \$21,000.00-\$42,231.25, min \$2,000.00, max \$2,065,902.00). Numeric predictors show wide ranges: Engine HP (mean 249.39, median 227.00, range 55-1,001 hp) and Year (mean 2010.38, median 2015, range 1990-2017). Strongest linear correlations with MSRP are Engine HP (r = 0.662), Engine Cylinders (r = 0.531), and Year (r = 0.228), while fuel efficiency correlates negatively (highway MPG r = -0.160, city mpg r = -0.158). \newline 2c - Data Quality Issues: (1) Missing values occur in Market Category (3,742 rows / 31.41\%), Engine HP (69 / 0.58\%), Engine Cylinders (30 / 0.25\%), Number of Doors (6 / 0.05\%), and Engine Fuel Type (3 / 0.03\%). (2) 715 exact duplicate rows (6.00\%) inflate sample counts and risk train-test leakage if not deduplicated prior to splitting. (3) Domain anomalies: Over 1,200 pre-2001 entries sit at an artificial \$2,000 MSRP floor; Engine Cylinders = 0 reflects electric vehicles (EVs) rather than errors; and extreme MPG values (highway MPG up to 354, city mpg up to 137) represent EV MPGe ratings that distort combustion fuel-economy scales. \newline 2d - Visual Exploration \& Rationale: Four diagnostic plots were generated to guide preprocessing and modeling: (1) Raw MSRP histogram reveals extreme right-skewness with a long tail up to \$2.07M, showing why standard MSE loss would be dominated by luxury outliers; (2) log10(MSRP) histogram was plotted to check whether a log-transformation normalizes the target—confirming an approximately bell-shaped distribution around 10\textasciicircum{}4.48 (\textasciitilde{}\$30k) plus a distinct secondary spike at log10(2000) = 3.30; (3) Engine HP vs. MSRP scatter plot visualizes the strongest predictor (r = 0.662), revealing a non-linear exponential price curve and fanning heteroscedasticity at high horsepower (\textgreater{}500 hp); (4) Top 12 Makes bar chart quantifies severe class imbalance across the 48 brands (Chevrolet: 1,123 vs. niche brands with \textless{}10 records). \newline 2e - Ethical \& Bias Assessment: The dataset contains purely technical vehicle specifications and no personally identifiable information (PII). However, empirical counts confirm substantial representation bias (ISO/IEC 24027): mass-market brands (Chevrolet 1,123, Ford 881, VW 809) and common styles (Sedan 3,048, 4dr SUV 2,488) dominate over niche segments (e.g., Convertible SUV: 29). Additionally, Market Category is systematically missing (31.41\%) for standard non-luxury vehicles (MNAR). This empirically validates our risk ratings: High likelihood/High impact for Subgroup Pricing Bias and Medium likelihood/Medium impact for Systematic Over-/Under-Pricing Bias. \newline 2f - Risks \& Domain Questions: Key unresolved questions for automotive domain experts: (1) Whether the \$2,000 MSRP floor on 1990s vehicles represents a dataset truncation/placeholder artifact or depreciated market values, which determines if pre-2001 records should be filtered out for modern MSRP estimation; (2) Whether ultra-luxury supercars (MSRP \textgreater{} \$500k, up to \$2.07M) should be excluded as out-of-scope collector vehicles or retained via log-target modeling; (3) Whether MPGe ratings (highway MPG \textgreater{} 100) should be separated from conventional MPG features. \newline 2g - Planned Data Preparation: (1) Deduplicate the 715 exact duplicate rows (leaving 11,199 unique rows) before splitting to prevent data leakage; (2) Address the artificial \$2,000 MSRP floor and extreme outliers based on domain scoping; (3) Perform a reproducible 70/15/15 train/validation/test split; (4) Fit missing-value imputers strictly on training data (median/group imputation for Engine HP, Cylinders, Doors; mode for Fuel Type) and map missing Market Category values to an explicit 'Standard/None' category; (5) Engineer domain features (e.g., Vehicle\_Age, Is\_Electric flag, MPGe handling) and encode categorical features without leakage.
+\item[{Data Cleaning and Splitting}] Step Summary: Removes exact duplicates and the artificial \$2,000 MSRP floor records (a known data-collection artifact for 1990s vehicles), retains valid ultra-luxury outliers (\textgreater{} \$500k) to avoid selection bias, and applies a chronological train/validation/test split by model Year (\textless{}=2015 / 2016 / 2017) to prevent temporal leakage. \newline 3a - Pre-processing \& Reproducible Splitting Actions: (1) Deduplication: Removed 715 exact duplicate rows prior to splitting (11914 -\textgreater{} 11199 rows) to prevent train/validation/test leakage. (2) String Standardization: Trimmed leading and trailing whitespace across all categorical object columns using str.strip(). (3) Artifact Filtering: Removed 748 records capped at the artificial \$2,000 MSRP floor (model years 1990–2000), leaving 10451 valid records. (4) Chronological Splitting: Partitioned the dataset deterministically by model Year into Train (\textless{}=2015: 6753 rows, 64.6\%), Validation (2016: 2073 rows, 19.8\%), and Test (2017: 1625 rows, 15.5\%) to evaluate future-year generalization without temporal leakage. \newline 3b - Considered but Not Applied in Cleaning \& Splitting: (1) Row-wise removal of missing values (Engine HP: 69, Engine Cylinders: 30, Number of Doors: 6, Market Category: \textasciitilde{}3.7k) was rejected to prevent unnecessary data loss and selection bias; Otherwise, unseen data would be used to apply impuation. (2) Upper-tail outlier removal (11 ultra-luxury vehicles \textgreater{} \$500,000 MSRP) was rejected because these are valid factory retail prices rather than data errors; extreme skewness will instead be addressed via log(MSRP) transformation. (3) Random train/validation/test splitting was rejected in favor of a chronological Year split (\textless{}=2015 / 2016 / 2017) to avoid temporal leakage across identical model years.
+\item[{Feature Engineering and Encoding}] 3a - Feature Imputation and Categorical Encoding: Fitted all imputation and encoding parameters strictly on raw\_train\_data to prevent data leakage. Created binary indicator Engine\_HP\_Missing prior to median imputation of Engine HP, Engine Cylinders, and Number of Doors; imputed missing Engine Fuel Type with the training mode and missing Market Category with 'None'. Applied One-Hot Encoding (handle\_unknown='ignore') to low-cardinality categorical attributes (Engine Fuel Type, Transmission Type, Driven\_Wheels, Vehicle Size, Vehicle Style) and frequency encoding (Make\_Freq, Model\_Freq) to high-cardinality identifiers, yielding 58 final columns with zero missing values. \newline 3b - Considered but Not Applied Pre-processing Steps: (1) Feature scaling (StandardScaler / MinMaxScaler) was not applied globally here because primary candidate models are tree-based ensembles (Random Forest, Gradient Boosting), which are invariant to monotonic feature scaling; if linear baselines are evaluated in Step 04, scaling will be nested inside a scikit-learn Pipeline. (2) Target encoding on Model was avoided to prevent overfitting on rare vehicle trims and unseen 2016/2017 models. (3) Discretization/binning of continuous attributes (Engine HP, MPG) was skipped to preserve fine-grained numeric resolution. \newline 3c - Derived Attributes and Feature Engineering Analysis: Engineered domain-informed features: Combined\_MPG (0.55*city + 0.45*highway EPA weighting) based on official standards, MPG\_Spread (highway minus city), HP\_per\_Cylinder (specific engine output with zero-cylinder guard for electric vehicles), Years\_Since\_2015 (temporal offset), and parsed multi-label Market Category tags into Market\_Category\_Count plus binary flags (Is\_Luxury, Is\_High\_Performance, Is\_Exotic, Is\_Hybrid\_or\_Flex). Considered interaction terms like Make*Vehicle\_Style, which were omitted due to high sparsity. \newline 3d - Potential External Data Sources and Attributes: Model accuracy and temporal generalization across model years could be further improved by integrating: (1) US Bureau of Labor Statistics Consumer Price Index (CPI) / new-vehicle inflation indices per Year to normalize nominal MSRP; (2) Historical annual US fuel prices (EIA) to capture shifts in consumer valuation of fuel efficiency vs. horsepower; (3) Technical vehicle specifications not present in the dataset such as curb weight, torque (lb-ft), drivetrain/safety ratings (NHTSA/IIHS), and standard equipment packages, which strongly differentiate base trims from luxury trims within the same model line.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}car\_\allowbreak{}data} & Data Ingestion and Exploration & data.csv & \texttt{9ab523bf5658} & -- \\
+\texttt{raw\_\allowbreak{}test\_\allowbreak{}data} & Data Cleaning and Splitting & raw\_\allowbreak{}car\_\allowbreak{}data & \texttt{43e87e11e227} & -- \\
+\texttt{raw\_\allowbreak{}train\_\allowbreak{}data} & Data Cleaning and Splitting & raw\_\allowbreak{}car\_\allowbreak{}data & \texttt{82d85cc052ad} & -- \\
+\texttt{raw\_\allowbreak{}validation\_\allowbreak{}data} & Data Cleaning and Splitting & raw\_\allowbreak{}car\_\allowbreak{}data & \texttt{2a33e92ce3da} & -- \\
+\texttt{prepared\_\allowbreak{}test\_\allowbreak{}data} & Feature Engineering and Encoding & raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data & \texttt{1b74dd53cf3e} & -- \\
+\texttt{prepared\_\allowbreak{}train\_\allowbreak{}data} & Feature Engineering and Encoding & raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data & \texttt{be6f6c8e0238} & -- \\
+\texttt{prepared\_\allowbreak{}validation\_\allowbreak{}data} & Feature Engineering and Encoding & raw\_\allowbreak{}test\_\allowbreak{}data, raw\_\allowbreak{}train\_\allowbreak{}data, raw\_\allowbreak{}validation\_\allowbreak{}data & \texttt{568925903ced} & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_car\_data}
+11,914 rows, 16 columns; generated by Data Ingestion and Exploration.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Make} & Text & 0 & 48 & -- & -- \\
+\texttt{Model} & Text & 0 & 915 & -- & -- \\
+\texttt{Year} & Integer & 0 & 28 & 2010 & 7.58 \\
+\texttt{Engine Fuel Type} & Text & 3 & 10 & -- & -- \\
+\texttt{Engine HP} & Float & 69 & 356 & 249.4 & 109.2 \\
+\texttt{Engine Cylinders} & Float & 30 & 9 & 5.629 & 1.781 \\
+\texttt{Transmission Type} & Text & 0 & 5 & -- & -- \\
+\texttt{Driven\_\allowbreak{}Wheels} & Text & 0 & 4 & -- & -- \\
+\texttt{Number of Doors} & Float & 6 & 3 & 3.436 & 0.8813 \\
+\texttt{Market Category} & Text & 3742 & 71 & -- & -- \\
+\texttt{Vehicle Size} & Text & 0 & 3 & -- & -- \\
+\texttt{Vehicle Style} & Text & 0 & 16 & -- & -- \\
+\texttt{highway MPG} & Integer & 0 & 59 & 26.64 & 8.863 \\
+\texttt{city mpg} & Integer & 0 & 69 & 19.73 & 8.988 \\
+\texttt{Popularity} & Integer & 0 & 48 & 1555 & 1442 \\
+\texttt{MSRP} & Integer & 0 & 6049 & 40,595 & 60,109 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{raw\_test\_data}
+1625 rows, 16 columns; generated by Data Cleaning and Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Make} & Text & 0 & 30 & -- & -- \\
+\texttt{Model} & Text & 0 & 265 & -- & -- \\
+\texttt{Year} & Integer & 0 & 1 & 2017 & 0 \\
+\texttt{Engine Fuel Type} & Text & 0 & 8 & -- & -- \\
+\texttt{Engine HP} & Float & 16 & 176 & 275 & 105.5 \\
+\texttt{Engine Cylinders} & Float & 3 & 7 & 5.428 & 1.58 \\
+\texttt{Transmission Type} & Text & 0 & 4 & -- & -- \\
+\texttt{Driven\_\allowbreak{}Wheels} & Text & 0 & 4 & -- & -- \\
+\texttt{Number of Doors} & Float & 0 & 3 & 3.653 & 0.7511 \\
+\texttt{Market Category} & Text & 363 & 48 & -- & -- \\
+\texttt{Vehicle Size} & Text & 0 & 3 & -- & -- \\
+\texttt{Vehicle Style} & Text & 0 & 15 & -- & -- \\
+\texttt{highway MPG} & Integer & 0 & 40 & 28.58 & 11.42 \\
+\texttt{city mpg} & Integer & 0 & 41 & 21.34 & 9.262 \\
+\texttt{Popularity} & Integer & 0 & 30 & 1889 & 1534 \\
+\texttt{MSRP} & Integer & 0 & 1382 & 42,185 & 24,113 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{raw\_train\_data}
+6753 rows, 16 columns; generated by Data Cleaning and Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Make} & Text & 0 & 47 & -- & -- \\
+\texttt{Model} & Text & 0 & 766 & -- & -- \\
+\texttt{Year} & Integer & 0 & 26 & 2009 & 5.841 \\
+\texttt{Engine Fuel Type} & Text & 3 & 10 & -- & -- \\
+\texttt{Engine HP} & Float & 34 & 313 & 253.6 & 109.1 \\
+\texttt{Engine Cylinders} & Float & 24 & 9 & 5.861 & 1.871 \\
+\texttt{Transmission Type} & Text & 0 & 5 & -- & -- \\
+\texttt{Driven\_\allowbreak{}Wheels} & Text & 0 & 4 & -- & -- \\
+\texttt{Number of Doors} & Float & 1 & 3 & 3.403 & 0.8961 \\
+\texttt{Market Category} & Text & 2142 & 65 & -- & -- \\
+\texttt{Vehicle Size} & Text & 0 & 3 & -- & -- \\
+\texttt{Vehicle Style} & Text & 0 & 16 & -- & -- \\
+\texttt{highway MPG} & Integer & 0 & 52 & 25.5 & 8.041 \\
+\texttt{city mpg} & Integer & 0 & 56 & 18.85 & 8.597 \\
+\texttt{Popularity} & Integer & 0 & 47 & 1453 & 1413 \\
+\texttt{MSRP} & Integer & 0 & 4623 & 44,463 & 72,973 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{raw\_validation\_data}
+2073 rows, 16 columns; generated by Data Cleaning and Splitting.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Make} & Text & 0 & 36 & -- & -- \\
+\texttt{Model} & Text & 0 & 321 & -- & -- \\
+\texttt{Year} & Integer & 0 & 1 & 2016 & 0 \\
+\texttt{Engine Fuel Type} & Text & 0 & 7 & -- & -- \\
+\texttt{Engine HP} & Float & 19 & 200 & 276.3 & 109.6 \\
+\texttt{Engine Cylinders} & Float & 3 & 7 & 5.46 & 1.772 \\
+\texttt{Transmission Type} & Text & 0 & 4 & -- & -- \\
+\texttt{Driven\_\allowbreak{}Wheels} & Text & 0 & 4 & -- & -- \\
+\texttt{Number of Doors} & Float & 5 & 3 & 3.613 & 0.7785 \\
+\texttt{Market Category} & Text & 430 & 50 & -- & -- \\
+\texttt{Vehicle Size} & Text & 0 & 3 & -- & -- \\
+\texttt{Vehicle Style} & Text & 0 & 15 & -- & -- \\
+\texttt{highway MPG} & Integer & 0 & 47 & 29.1 & 9.948 \\
+\texttt{city mpg} & Integer & 0 & 52 & 21.69 & 11.49 \\
+\texttt{Popularity} & Integer & 0 & 36 & 1725 & 1432 \\
+\texttt{MSRP} & Integer & 0 & 1736 & 47,864 & 44,988 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{prepared\_test\_data}
+1625 rows, 58 columns; generated by Feature Engineering and Encoding.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Year} & Integer & 0 & 1 & 2017 & 0 \\
+\texttt{Engine HP} & Float & 0 & 177 & 274.5 & 105.1 \\
+\texttt{Engine Cylinders} & Float & 0 & 7 & 5.43 & 1.579 \\
+\texttt{Number of Doors} & Float & 0 & 3 & 3.653 & 0.7511 \\
+\texttt{highway MPG} & Integer & 0 & 40 & 28.58 & 11.42 \\
+\texttt{city mpg} & Integer & 0 & 41 & 21.34 & 9.262 \\
+\texttt{Popularity} & Integer & 0 & 30 & 1889 & 1534 \\
+\texttt{MSRP} & Integer & 0 & 1382 & 42,185 & 24,113 \\
+\texttt{Engine\_\allowbreak{}HP\_\allowbreak{}Missing} & Integer & 0 & 2 & 0.009846 & 0.09877 \\
+\texttt{Combined\_\allowbreak{}MPG} & Float & 0 & 180 & 24.6 & 9.357 \\
+\texttt{MPG\_\allowbreak{}Spread} & Integer & 0 & 26 & 7.241 & 8.591 \\
+\texttt{HP\_\allowbreak{}per\_\allowbreak{}Cylinder} & Float & 0 & 175 & 50.3 & 13.37 \\
+\texttt{Years\_\allowbreak{}Since\_\allowbreak{}2015} & Integer & 0 & 1 & 2 & 0 \\
+\texttt{Market\_\allowbreak{}Category\_\allowbreak{}Count} & Integer & 0 & 5 & 1.192 & 0.8968 \\
+\texttt{Is\_\allowbreak{}Luxury} & Integer & 0 & 2 & 0.304 & 0.4601 \\
+\texttt{Is\_\allowbreak{}High\_\allowbreak{}Performance} & Integer & 0 & 2 & 0.1329 & 0.3396 \\
+\texttt{Is\_\allowbreak{}Exotic} & Integer & 0 & 2 & 0.01169 & 0.1075 \\
+\texttt{Is\_\allowbreak{}Hybrid\_\allowbreak{}or\_\allowbreak{}Flex} & Integer & 0 & 2 & 0.1508 & 0.3579 \\
+\texttt{Make\_\allowbreak{}Freq} & Float & 0 & 29 & 0.04216 & 0.02592 \\
+\texttt{Model\_\allowbreak{}Freq} & Float & 0 & 32 & 0.001856 & 0.00184 \\
+\texttt{Engine Fuel Type\_\allowbreak{}diesel} & Float & 0 & 2 & 0.003077 & 0.0554 \\
+\texttt{Engine Fuel Type\_\allowbreak{}electric} & Float & 0 & 2 & 0.004923 & 0.07001 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded recommended/\allowbreak{}E85)} & Float & 0 & 2 & 0.003077 & 0.0554 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded required/\allowbreak{}E85)} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}E85)} & Float & 0 & 2 & 0.1015 & 0.3021 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}natural gas)} & Float & 0 & 2 & 0.001231 & 0.03507 \\
+\texttt{Engine Fuel Type\_\allowbreak{}natural gas} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (recommended)} & Float & 0 & 2 & 0.2012 & 0.401 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (required)} & Float & 0 & 2 & 0.16 & 0.3667 \\
+\texttt{Engine Fuel Type\_\allowbreak{}regular unleaded} & Float & 0 & 2 & 0.5249 & 0.4995 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATED\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.05785 & 0.2335 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATIC} & Float & 0 & 2 & 0.8129 & 0.3901 \\
+\texttt{Transmission Type\_\allowbreak{}DIRECT\_\allowbreak{}DRIVE} & Float & 0 & 2 & 0.005538 & 0.07424 \\
+\texttt{Transmission Type\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.1237 & 0.3293 \\
+\texttt{Transmission Type\_\allowbreak{}UNKNOWN} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}all wheel drive} & Float & 0 & 2 & 0.2862 & 0.4521 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}four wheel drive} & Float & 0 & 2 & 0.1077 & 0.3101 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}front wheel drive} & Float & 0 & 2 & 0.3668 & 0.4821 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}rear wheel drive} & Float & 0 & 2 & 0.2394 & 0.4268 \\
+\texttt{Vehicle Size\_\allowbreak{}Compact} & Float & 0 & 2 & 0.3182 & 0.4659 \\
+\texttt{Vehicle Size\_\allowbreak{}Large} & Float & 0 & 2 & 0.288 & 0.453 \\
+\texttt{Vehicle Size\_\allowbreak{}Midsize} & Float & 0 & 2 & 0.3938 & 0.4888 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr Hatchback} & Float & 0 & 2 & 0.009846 & 0.09877 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr SUV} & Float & 0 & 2 & 0.0006154 & 0.02481 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr Hatchback} & Float & 0 & 2 & 0.07323 & 0.2606 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr SUV} & Float & 0 & 2 & 0.2929 & 0.4552 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Minivan} & Float & 0 & 2 & 0.004923 & 0.07001 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Van} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible} & Float & 0 & 2 & 0.04677 & 0.2112 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible SUV} & Float & 0 & 2 & 0.001231 & 0.03507 \\
+\texttt{Vehicle Style\_\allowbreak{}Coupe} & Float & 0 & 2 & 0.08923 & 0.2852 \\
+\texttt{Vehicle Style\_\allowbreak{}Crew Cab Pickup} & Float & 0 & 2 & 0.08 & 0.2714 \\
+\texttt{Vehicle Style\_\allowbreak{}Extended Cab Pickup} & Float & 0 & 2 & 0.04677 & 0.2112 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Minivan} & Float & 0 & 2 & 0.02215 & 0.1472 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Van} & Float & 0 & 2 & 0.009846 & 0.09877 \\
+\texttt{Vehicle Style\_\allowbreak{}Regular Cab Pickup} & Float & 0 & 2 & 0.02092 & 0.1432 \\
+\texttt{Vehicle Style\_\allowbreak{}Sedan} & Float & 0 & 2 & 0.2788 & 0.4485 \\
+\texttt{Vehicle Style\_\allowbreak{}Wagon} & Float & 0 & 2 & 0.02277 & 0.1492 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{prepared\_train\_data}
+6753 rows, 58 columns; generated by Feature Engineering and Encoding.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Year} & Integer & 0 & 26 & 2009 & 5.841 \\
+\texttt{Engine HP} & Float & 0 & 313 & 253.4 & 108.8 \\
+\texttt{Engine Cylinders} & Float & 0 & 9 & 5.861 & 1.868 \\
+\texttt{Number of Doors} & Float & 0 & 3 & 3.404 & 0.8961 \\
+\texttt{highway MPG} & Integer & 0 & 52 & 25.5 & 8.041 \\
+\texttt{city mpg} & Integer & 0 & 56 & 18.85 & 8.597 \\
+\texttt{Popularity} & Integer & 0 & 47 & 1453 & 1413 \\
+\texttt{MSRP} & Integer & 0 & 4623 & 44,463 & 72,973 \\
+\texttt{Engine\_\allowbreak{}HP\_\allowbreak{}Missing} & Integer & 0 & 2 & 0.005035 & 0.07078 \\
+\texttt{Combined\_\allowbreak{}MPG} & Float & 0 & 274 & 21.84 & 8.223 \\
+\texttt{MPG\_\allowbreak{}Spread} & Integer & 0 & 31 & 6.656 & 2.933 \\
+\texttt{HP\_\allowbreak{}per\_\allowbreak{}Cylinder} & Float & 0 & 350 & 43.54 & 15.53 \\
+\texttt{Years\_\allowbreak{}Since\_\allowbreak{}2015} & Integer & 0 & 26 & -5.531 & 5.841 \\
+\texttt{Market\_\allowbreak{}Category\_\allowbreak{}Count} & Integer & 0 & 6 & 1.107 & 0.9812 \\
+\texttt{Is\_\allowbreak{}Luxury} & Integer & 0 & 2 & 0.2785 & 0.4483 \\
+\texttt{Is\_\allowbreak{}High\_\allowbreak{}Performance} & Integer & 0 & 2 & 0.1231 & 0.3285 \\
+\texttt{Is\_\allowbreak{}Exotic} & Integer & 0 & 2 & 0.05834 & 0.2344 \\
+\texttt{Is\_\allowbreak{}Hybrid\_\allowbreak{}or\_\allowbreak{}Flex} & Integer & 0 & 2 & 0.163 & 0.3694 \\
+\texttt{Make\_\allowbreak{}Freq} & Float & 0 & 43 & 0.04177 & 0.02632 \\
+\texttt{Model\_\allowbreak{}Freq} & Float & 0 & 43 & 0.002537 & 0.00194 \\
+\texttt{Engine Fuel Type\_\allowbreak{}diesel} & Float & 0 & 2 & 0.01629 & 0.1266 \\
+\texttt{Engine Fuel Type\_\allowbreak{}electric} & Float & 0 & 2 & 0.005035 & 0.07078 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded recommended/\allowbreak{}E85)} & Float & 0 & 2 & 0.00311 & 0.05568 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded required/\allowbreak{}E85)} & Float & 0 & 2 & 0.007848 & 0.08825 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}E85)} & Float & 0 & 2 & 0.07715 & 0.2669 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}natural gas)} & Float & 0 & 2 & 0.0002962 & 0.01721 \\
+\texttt{Engine Fuel Type\_\allowbreak{}natural gas} & Float & 0 & 2 & 0.0002962 & 0.01721 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (recommended)} & Float & 0 & 2 & 0.1056 & 0.3073 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (required)} & Float & 0 & 2 & 0.1898 & 0.3922 \\
+\texttt{Engine Fuel Type\_\allowbreak{}regular unleaded} & Float & 0 & 2 & 0.5946 & 0.491 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATED\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.04753 & 0.2128 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATIC} & Float & 0 & 2 & 0.6945 & 0.4607 \\
+\texttt{Transmission Type\_\allowbreak{}DIRECT\_\allowbreak{}DRIVE} & Float & 0 & 2 & 0.005035 & 0.07078 \\
+\texttt{Transmission Type\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.2519 & 0.4341 \\
+\texttt{Transmission Type\_\allowbreak{}UNKNOWN} & Float & 0 & 2 & 0.001037 & 0.03218 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}all wheel drive} & Float & 0 & 2 & 0.1817 & 0.3856 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}four wheel drive} & Float & 0 & 2 & 0.129 & 0.3352 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}front wheel drive} & Float & 0 & 2 & 0.3778 & 0.4849 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}rear wheel drive} & Float & 0 & 2 & 0.3116 & 0.4632 \\
+\texttt{Vehicle Size\_\allowbreak{}Compact} & Float & 0 & 2 & 0.4068 & 0.4913 \\
+\texttt{Vehicle Size\_\allowbreak{}Large} & Float & 0 & 2 & 0.2332 & 0.4229 \\
+\texttt{Vehicle Size\_\allowbreak{}Midsize} & Float & 0 & 2 & 0.36 & 0.48 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr Hatchback} & Float & 0 & 2 & 0.03539 & 0.1848 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr SUV} & Float & 0 & 2 & 0.008589 & 0.09228 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr Hatchback} & Float & 0 & 2 & 0.05612 & 0.2302 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr SUV} & Float & 0 & 2 & 0.2009 & 0.4007 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Minivan} & Float & 0 & 2 & 0.005183 & 0.07181 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Van} & Float & 0 & 2 & 0.009181 & 0.09538 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible} & Float & 0 & 2 & 0.07671 & 0.2661 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible SUV} & Float & 0 & 2 & 0.002369 & 0.04862 \\
+\texttt{Vehicle Style\_\allowbreak{}Coupe} & Float & 0 & 2 & 0.1105 & 0.3135 \\
+\texttt{Vehicle Style\_\allowbreak{}Crew Cab Pickup} & Float & 0 & 2 & 0.05805 & 0.2339 \\
+\texttt{Vehicle Style\_\allowbreak{}Extended Cab Pickup} & Float & 0 & 2 & 0.06145 & 0.2402 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Minivan} & Float & 0 & 2 & 0.03909 & 0.1938 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Van} & Float & 0 & 2 & 0.009773 & 0.09838 \\
+\texttt{Vehicle Style\_\allowbreak{}Regular Cab Pickup} & Float & 0 & 2 & 0.03672 & 0.1881 \\
+\texttt{Vehicle Style\_\allowbreak{}Sedan} & Float & 0 & 2 & 0.232 & 0.4222 \\
+\texttt{Vehicle Style\_\allowbreak{}Wagon} & Float & 0 & 2 & 0.0579 & 0.2336 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{prepared\_validation\_data}
+2073 rows, 58 columns; generated by Feature Engineering and Encoding.
+{\footnotesize
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Mean} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Year} & Integer & 0 & 1 & 2016 & 0 \\
+\texttt{Engine HP} & Float & 0 & 200 & 275.9 & 109.2 \\
+\texttt{Engine Cylinders} & Float & 0 & 7 & 5.461 & 1.771 \\
+\texttt{Number of Doors} & Float & 0 & 3 & 3.614 & 0.7778 \\
+\texttt{highway MPG} & Integer & 0 & 47 & 29.1 & 9.948 \\
+\texttt{city mpg} & Integer & 0 & 52 & 21.69 & 11.49 \\
+\texttt{Popularity} & Integer & 0 & 36 & 1725 & 1432 \\
+\texttt{MSRP} & Integer & 0 & 1736 & 47,864 & 44,988 \\
+\texttt{Engine\_\allowbreak{}HP\_\allowbreak{}Missing} & Integer & 0 & 2 & 0.009165 & 0.09532 \\
+\texttt{Combined\_\allowbreak{}MPG} & Float & 0 & 220 & 25.03 & 10.67 \\
+\texttt{MPG\_\allowbreak{}Spread} & Integer & 0 & 29 & 7.408 & 3.669 \\
+\texttt{HP\_\allowbreak{}per\_\allowbreak{}Cylinder} & Float & 0 & 192 & 51.22 & 19.61 \\
+\texttt{Years\_\allowbreak{}Since\_\allowbreak{}2015} & Integer & 0 & 1 & 1 & 0 \\
+\texttt{Market\_\allowbreak{}Category\_\allowbreak{}Count} & Integer & 0 & 5 & 1.266 & 0.9098 \\
+\texttt{Is\_\allowbreak{}Luxury} & Integer & 0 & 2 & 0.3295 & 0.4701 \\
+\texttt{Is\_\allowbreak{}High\_\allowbreak{}Performance} & Integer & 0 & 2 & 0.1573 & 0.3641 \\
+\texttt{Is\_\allowbreak{}Exotic} & Integer & 0 & 2 & 0.03763 & 0.1903 \\
+\texttt{Is\_\allowbreak{}Hybrid\_\allowbreak{}or\_\allowbreak{}Flex} & Integer & 0 & 2 & 0.1684 & 0.3743 \\
+\texttt{Make\_\allowbreak{}Freq} & Float & 0 & 35 & 0.04015 & 0.02625 \\
+\texttt{Model\_\allowbreak{}Freq} & Float & 0 & 35 & 0.001904 & 0.001755 \\
+\texttt{Engine Fuel Type\_\allowbreak{}diesel} & Float & 0 & 2 & 0.01544 & 0.1233 \\
+\texttt{Engine Fuel Type\_\allowbreak{}electric} & Float & 0 & 2 & 0.01158 & 0.107 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded recommended/\allowbreak{}E85)} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (premium unleaded required/\allowbreak{}E85)} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}E85)} & Float & 0 & 2 & 0.09696 & 0.296 \\
+\texttt{Engine Fuel Type\_\allowbreak{}flex-\allowbreak{}fuel (unleaded/\allowbreak{}natural gas)} & Float & 0 & 2 & 0.0009648 & 0.03105 \\
+\texttt{Engine Fuel Type\_\allowbreak{}natural gas} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (recommended)} & Float & 0 & 2 & 0.1698 & 0.3755 \\
+\texttt{Engine Fuel Type\_\allowbreak{}premium unleaded (required)} & Float & 0 & 2 & 0.1997 & 0.3999 \\
+\texttt{Engine Fuel Type\_\allowbreak{}regular unleaded} & Float & 0 & 2 & 0.5055 & 0.5001 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATED\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.06657 & 0.2493 \\
+\texttt{Transmission Type\_\allowbreak{}AUTOMATIC} & Float & 0 & 2 & 0.7853 & 0.4107 \\
+\texttt{Transmission Type\_\allowbreak{}DIRECT\_\allowbreak{}DRIVE} & Float & 0 & 2 & 0.01206 & 0.1092 \\
+\texttt{Transmission Type\_\allowbreak{}MANUAL} & Float & 0 & 2 & 0.136 & 0.3429 \\
+\texttt{Transmission Type\_\allowbreak{}UNKNOWN} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}all wheel drive} & Float & 0 & 2 & 0.2812 & 0.4497 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}four wheel drive} & Float & 0 & 2 & 0.1052 & 0.3068 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}front wheel drive} & Float & 0 & 2 & 0.3671 & 0.4821 \\
+\texttt{Driven\_\allowbreak{}Wheels\_\allowbreak{}rear wheel drive} & Float & 0 & 2 & 0.2465 & 0.4311 \\
+\texttt{Vehicle Size\_\allowbreak{}Compact} & Float & 0 & 2 & 0.3372 & 0.4729 \\
+\texttt{Vehicle Size\_\allowbreak{}Large} & Float & 0 & 2 & 0.2639 & 0.4408 \\
+\texttt{Vehicle Size\_\allowbreak{}Midsize} & Float & 0 & 2 & 0.3989 & 0.4898 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr Hatchback} & Float & 0 & 2 & 0.02364 & 0.152 \\
+\texttt{Vehicle Style\_\allowbreak{}2dr SUV} & Float & 0 & 2 & 0.0009648 & 0.03105 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr Hatchback} & Float & 0 & 2 & 0.0603 & 0.2381 \\
+\texttt{Vehicle Style\_\allowbreak{}4dr SUV} & Float & 0 & 2 & 0.2822 & 0.4502 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Minivan} & Float & 0 & 2 & 0.004342 & 0.06576 \\
+\texttt{Vehicle Style\_\allowbreak{}Cargo Van} & Float & 0 & 2 & 0.00193 & 0.0439 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible} & Float & 0 & 2 & 0.05789 & 0.2336 \\
+\texttt{Vehicle Style\_\allowbreak{}Convertible SUV} & Float & 0 & 1 & 0 & 0 \\
+\texttt{Vehicle Style\_\allowbreak{}Coupe} & Float & 0 & 2 & 0.0878 & 0.2831 \\
+\texttt{Vehicle Style\_\allowbreak{}Crew Cab Pickup} & Float & 0 & 2 & 0.06416 & 0.2451 \\
+\texttt{Vehicle Style\_\allowbreak{}Extended Cab Pickup} & Float & 0 & 2 & 0.04245 & 0.2017 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Minivan} & Float & 0 & 2 & 0.02508 & 0.1564 \\
+\texttt{Vehicle Style\_\allowbreak{}Passenger Van} & Float & 0 & 2 & 0.01351 & 0.1155 \\
+\texttt{Vehicle Style\_\allowbreak{}Regular Cab Pickup} & Float & 0 & 2 & 0.0164 & 0.127 \\
+\texttt{Vehicle Style\_\allowbreak{}Sedan} & Float & 0 & 2 & 0.2904 & 0.4541 \\
+\texttt{Vehicle Style\_\allowbreak{}Wagon} & Float & 0 & 2 & 0.02894 & 0.1677 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.13.5 on Windows-11-10.0.26300-SP0, with these imported packages:
+\begin{multicols}{3}\footnotesize
+asttokens \hfill 3.0.0\\
+charset-normalizer \hfill 3.4.3\\
+colorama \hfill 0.4.6\\
+comm \hfill 0.2.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.16\\
+decorator \hfill 5.2.1\\
+defusedxml \hfill 0.7.1\\
+executing \hfill 2.2.1\\
+ipykernel \hfill 6.30.1\\
+ipython \hfill 9.5.0\\
+isodate \hfill 0.7.2\\
+jedi \hfill 0.19.2\\
+joblib \hfill 1.5.2\\
+jupyter\_client \hfill 8.6.3\\
+jupyter\_core \hfill 5.8.1\\
+kiwisolver \hfill 1.4.8\\
+matplotlib \hfill 3.10.3\\
+matplotlib-inline \hfill 0.1.7\\
+numpy \hfill 2.3.0\\
+packaging \hfill 25.0\\
+pandas \hfill 2.3.3\\
+parso \hfill 0.8.5\\
+pillow \hfill 11.2.1\\
+platformdirs \hfill 4.4.0\\
+prompt\_toolkit \hfill 3.0.52\\
+psutil \hfill 7.0.0\\
+pure\_eval \hfill 0.2.3\\
+pyarrow \hfill 21.0.0\\
+Pygments \hfill 2.19.2\\
+pyparsing \hfill 3.2.3\\
+python-dateutil \hfill 2.9.0.post0\\
+pytz \hfill 2025.2\\
+pyzmq \hfill 27.1.0\\
+rdflib \hfill 6.2.0\\
+scikit-learn \hfill 1.7.2\\
+scipy \hfill 1.16.0\\
+setuptools \hfill 65.4.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+stack-data \hfill 0.6.3\\
+starvers \hfill 0.8.5\\
+threadpoolctl \hfill 3.6.0\\
+tornado \hfill 6.5.2\\
+traitlets \hfill 5.14.3\\
+wcwidth \hfill 0.2.13\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}75d09a8f6b9f}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestionAndExploration.\allowbreak{}trace.\allowbreak{}ttl} & 26,205 \\
+\texttt{02\_\allowbreak{}dataCleaningAndSplitting.\allowbreak{}trace.\allowbreak{}ttl} & 63,613 \\
+\texttt{03\_\allowbreak{}featureEngineeringAndEncoding.\allowbreak{}trace.\allowbreak{}ttl} & 314,495 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1303 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 4642 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 417,343 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}

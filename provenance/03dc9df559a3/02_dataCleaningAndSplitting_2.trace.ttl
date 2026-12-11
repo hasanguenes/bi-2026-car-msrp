@@ -1,0 +1,27 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr010/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_03dc9df559a3_02_dataCleaningAndSplitting_2
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Cleaning and Splitting"@en ;
+    pplan:correspondsToStep res:dataCleaningAndSplitting ;
+    prov:startedAtTime "2026-12-11T22:16:06+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T22:16:06+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.03125"^^xsd:decimal ;
+    prov:used res:exec_03dc9df559a3_rawCarData_2 ;
+    prov:wasAssociatedWith res:student_a, res:exec_03dc9df559a3_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "Step Summary: Removes exact duplicate rows prior to splitting to prevent train/validation/test data leakage, cleans whitespace in categorical strings, retains the full vehicle price and year scope (logging rationale for keeping the $2,000 MSRP floor and luxury tail for downstream log-target modeling), and performs a reproducible 70/15/15 stratified train/validation/test split."@en ;
+    rdfs:comment "Data Cleaning Decision: Removed 715 exact duplicates (11914 -> 11199 rows). Retained 748 records at the $2,000 MSRP floor and 11 ultra-luxury vehicles (> $500k) to avoid selection bias and preserve subgroup coverage; extreme right-skewness will be handled in modeling (e.g., log-transformed MSRP or tree-based models)."@en .
+

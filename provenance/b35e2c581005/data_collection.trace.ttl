@@ -1,0 +1,108 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr010/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_b35e2c581005_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-11T22:58:48+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T22:58:48+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_a, res:exec_b35e2c581005_environment ;
+    prov:used res:exec_b35e2c581005_carFeaturesCSV_file .
+
+res:exec_b35e2c581005_carFeaturesCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "data.csv" ;
+    sc:contentSize "1475504 B" ;
+    sc:sha256 "26e39d3e902246d01a93ae390f51129a288079aefad2cb3292751a262ffd62d8" ;
+    sc:encodingFormat "application/vnd.ms-excel" ;
+    cr:recordSet res:exec_b35e2c581005_carFeaturesCSV_file_records .
+
+res:carFeaturesCSV
+    sc:distribution res:exec_b35e2c581005_carFeaturesCSV_file .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_b35e2c581005_carFeaturesCSV_file_field_Make_1, res:exec_b35e2c581005_carFeaturesCSV_file_field_Model_2, res:exec_b35e2c581005_carFeaturesCSV_file_field_Year_3, res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_Fuel_Type_4, res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_HP_5, res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_Cylinders_6, res:exec_b35e2c581005_carFeaturesCSV_file_field_Transmission_Type_7, res:exec_b35e2c581005_carFeaturesCSV_file_field_Driven_Wheels_8, res:exec_b35e2c581005_carFeaturesCSV_file_field_Number_of_Doors_9, res:exec_b35e2c581005_carFeaturesCSV_file_field_Market_Category_10, res:exec_b35e2c581005_carFeaturesCSV_file_field_Vehicle_Size_11, res:exec_b35e2c581005_carFeaturesCSV_file_field_Vehicle_Style_12, res:exec_b35e2c581005_carFeaturesCSV_file_field_highway_MPG_13, res:exec_b35e2c581005_carFeaturesCSV_file_field_city_mpg_14, res:exec_b35e2c581005_carFeaturesCSV_file_field_Popularity_15, res:exec_b35e2c581005_carFeaturesCSV_file_field_MSRP_16 .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Make_1
+    a cr:Field ;
+    sc:name "Make" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Model_2
+    a cr:Field ;
+    sc:name "Model" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Year_3
+    a cr:Field ;
+    sc:name "Year" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_Fuel_Type_4
+    a cr:Field ;
+    sc:name "Engine Fuel Type" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_HP_5
+    a cr:Field ;
+    sc:name "Engine HP" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Engine_Cylinders_6
+    a cr:Field ;
+    sc:name "Engine Cylinders" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Transmission_Type_7
+    a cr:Field ;
+    sc:name "Transmission Type" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Driven_Wheels_8
+    a cr:Field ;
+    sc:name "Driven_Wheels" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Number_of_Doors_9
+    a cr:Field ;
+    sc:name "Number of Doors" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Market_Category_10
+    a cr:Field ;
+    sc:name "Market Category" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Vehicle_Size_11
+    a cr:Field ;
+    sc:name "Vehicle Size" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Vehicle_Style_12
+    a cr:Field ;
+    sc:name "Vehicle Style" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_highway_MPG_13
+    a cr:Field ;
+    sc:name "highway MPG" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_city_mpg_14
+    a cr:Field ;
+    sc:name "city mpg" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_Popularity_15
+    a cr:Field ;
+    sc:name "Popularity" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_field_MSRP_16
+    a cr:Field ;
+    sc:name "MSRP" .
+
+res:exec_b35e2c581005_carFeaturesCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b35e2c581005_carFeaturesCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "11914"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b35e2c581005_data_collection .
+

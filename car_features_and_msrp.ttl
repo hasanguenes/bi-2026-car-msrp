@@ -1,0 +1,223 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr010/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "Car Features and MSRP"@en ;
+    beam:hasBusinessObjective res:improvePricingConsistencyAndCustomerTrust ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "010" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:balancedPredictionErrorDirection a beam:SuccessCriteria ;
+    rdfs:label "Balanced Prediction Error Direction"@en ;
+    beam:evaluationMetric res:shareOfOverPredictions ;
+    rdfs:comment """Over-predictions and under-predictions are roughly balanced on the held-out test set, ensuring the model has no systematic upward or downward pricing bias.
+
+An unbiased regression model should produce roughly equal shares of over- and under-predictions (~50% each). Allowing a ±10 percentage-point margin (40%–60%) accommodates natural test-set variance while detecting systematic upward or downward pricing skew"""@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Vehicle MSRP Prediction System"@en ;
+    beam:hasData res:carFeaturesCSV,
+        res:preparedTestData,
+        res:preparedTrainData,
+        res:preparedValidationData,
+        res:rawCarData,
+        res:rawTestData,
+        res:rawTrainData,
+        res:rawValidationData ;
+    beam:hasProcess res:dataCleaningAndSplitting,
+        res:dataIngestionAndExploration,
+        res:featureEngineeringAndEncoding ;
+    beam:hasTechnicalObjective res:predictVehicleMSRPViaRegression ;
+    beam:hasTechnicalRisk res:subgroupPricingBiasAcrossVehicleSegments,
+        res:systematicOverOrUnderPricingBias ;
+    beam:profileMetric beam:distinctValues,
+        beam:mean,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:coefficientOfDeterminationR2Of85OrHigher a beam:SuccessCriteria ;
+    rdfs:label "Coefficient of Determination R2 of 85% or higher"@en ;
+    beam:evaluationMetric res:testSetR2Score ;
+    rdfs:comment "The final regression model explains at least 85% of MSRP variance on unseen test data compared to a constant baseline."@en .
+
+res:highReferencePriceAlignmentOf80OrHigher a beam:SuccessCriteria ;
+    rdfs:label "High Reference Price Alignment of 80% or higher"@en ;
+    beam:evaluationMetric res:listingPriceAlignmentRate ;
+    rdfs:comment "At least 80% of evaluated vehicle listings align with the recommended MSRP within a ±15% tolerance band."@en .
+
+res:listingPriceAlignmentRate a beam:EvaluationMetric ;
+    rdfs:label "Listing Price Alignment Rate"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 80.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test vehicle listings whose actual MSRP falls within ±15% of the model's recommended reference price."@en .
+
+res:lowErrorDisparityAcrossVehicleSubgroups a beam:SuccessCriteria ;
+    rdfs:label "Low Error Disparity Across Vehicle Subgroups"@en ;
+    beam:evaluationMetric res:subgroupAccuracyDisparity ;
+    rdfs:comment "The prediction accuracy (within 15% relative error) on underrepresented vehicle segments (e.g., niche makes or specific Vehicle Style groups) does not deviate by more than 10 percentage points from the overall test set accuracy."@en .
+
+res:predictVehicleMSRPViaRegression a beam:TechnicalObjective ;
+    rdfs:label "Predict Vehicle MSRP via Regression"@en ;
+    beam:contributesTo res:improvePricingConsistencyAndCustomerTrust ;
+    beam:successCriteria res:coefficientOfDeterminationR2Of85OrHigher,
+        res:predictionErrorWithin15ForAtLeast80OfTestVehicles ;
+    rdfs:comment "Train a supervised regression model predicting the continuous target MSRP (in USD) from vehicle specifications"@en .
+
+res:predictionErrorWithin15ForAtLeast80OfTestVehicles a beam:SuccessCriteria ;
+    rdfs:label "Prediction Error Within 15% for at Least 80% of Test Vehicles"@en ;
+    beam:evaluationMetric res:predictionsWithin15PercentError ;
+    rdfs:comment "On the held-out test set, at least 80% of predictions have a relative error <= 15%"@en .
+
+res:predictionsWithin15PercentError a beam:EvaluationMetric ;
+    rdfs:label "Predictions Within 15 Percent Error"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 80.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Percentage of held-out test instances with relative absolute error <= 15%."@en .
+
+res:shareOfOverPredictions a beam:EvaluationMetric ;
+    rdfs:label "Share of Over-Predictions"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxExclusive 60.0 ;
+            qudt:minExclusive 40.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Percentage of held-out test instances where predicted MSRP exceeds actual MSRP"@en .
+
+res:subgroupAccuracyDisparity a beam:EvaluationMetric ;
+    rdfs:label "Subgroup Accuracy Disparity"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Absolute difference in percentage points between overall test-set accuracy (within 15% error) and the worst-performing major vehicle segment/subgroup."@en .
+
+res:subgroupPricingBiasAcrossVehicleSegments a beamr:Risk ;
+    rdfs:label "Subgroup Pricing Bias Across Vehicle Segments"@en ;
+    beam:impact "High" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:lowErrorDisparityAcrossVehicleSubgroups ;
+    rdfs:comment "High-volume manufacturers (e.g., Chevrolet, Ford) and standard passenger styles are heavily overrepresented compared to niche brands or specific vehicle categories. The model may systematically over- or underprice underrepresented vehicle segments, leading to unfair pricing recommendations for certain dealers."@en .
+
+res:systematicOverOrUnderPricingBias a beamr:Risk ;
+    rdfs:label "Systematic Over- or Under-Pricing Bias"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:balancedPredictionErrorDirection ;
+    rdfs:comment "Skewed price distributions and extreme luxury outliers can bias the regression model toward systematically overestimating or underestimating vehicle prices, eroding dealer and buyer trust."@en .
+
+res:testSetR2Score a beam:EvaluationMetric ;
+    rdfs:label "Test Set R2 Score"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 85.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Coefficient of determination (R²) on the held-out test set >= 85%"@en .
+
+res:carFeaturesCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "Car Features CSV"@en ;
+    beam:usedBy res:dataIngestionAndExploration ;
+    sc:description "Public dataset containing 11,914 US vehicle records across 16 features (e.g., Make, Model, Year, Engine HP, Transmission Type, Vehicle Style, City/Highway MPG) for model years 1990–2017, with Manufacturer's Suggested Retail Price (MSRP in USD) as the target variable."@en ;
+    sc:name "Car Features CSV"@en ;
+    sc:url <https://www.kaggle.com/datasets/CooperUnion/cardataset> .
+
+res:improvePricingConsistencyAndCustomerTrust a beam:BusinessObjective ;
+    rdfs:label "Improve Pricing Consistency and Customer Trust"@en ;
+    beam:successCriteria res:highReferencePriceAlignmentOf80OrHigher ;
+    rdfs:comment """Scenario: An online automotive marketplace supports dealerships in listing new vehicles, where manual price estimation currently causes inconsistent MSRP listings across comparable models and lowers buyer trust.
+
+Business Objective: Provide data-driven reference MSRP recommendations to reduce mispricing and increase dealer adoption and buyer trust."""@en .
+
+res:preparedTestData a beam:Data ;
+    rdfs:label "Prepared Test Data"@en ;
+    beam:producedBy res:featureEngineeringAndEncoding .
+
+res:preparedTrainData a beam:Data ;
+    rdfs:label "Prepared Train Data"@en ;
+    beam:producedBy res:featureEngineeringAndEncoding .
+
+res:preparedValidationData a beam:Data ;
+    rdfs:label "Prepared Validation Data"@en ;
+    beam:producedBy res:featureEngineeringAndEncoding .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12536869" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12229237" ;
+    bi:studentRole bi:StudentB .
+
+res:dataIngestionAndExploration a beam:Process ;
+    rdfs:label "Data Ingestion and Exploration"@en ;
+    beam:produce res:rawCarData ;
+    beam:use res:carFeaturesCSV .
+
+res:rawCarData a beam:Data ;
+    rdfs:label "Raw Car Data"@en ;
+    beam:producedBy res:dataIngestionAndExploration ;
+    beam:usedBy res:dataCleaningAndSplitting .
+
+res:rawTestData a beam:Data ;
+    rdfs:label "Raw Test Data"@en ;
+    beam:producedBy res:dataCleaningAndSplitting ;
+    beam:usedBy res:featureEngineeringAndEncoding .
+
+res:rawTrainData a beam:Data ;
+    rdfs:label "Raw Train Data"@en ;
+    beam:producedBy res:dataCleaningAndSplitting ;
+    beam:usedBy res:featureEngineeringAndEncoding .
+
+res:rawValidationData a beam:Data ;
+    rdfs:label "Raw Validation Data"@en ;
+    beam:producedBy res:dataCleaningAndSplitting ;
+    beam:usedBy res:featureEngineeringAndEncoding .
+
+res:dataCleaningAndSplitting a beam:Transform ;
+    rdfs:label "Data Cleaning and Splitting"@en ;
+    beam:produce res:rawTestData,
+        res:rawTrainData,
+        res:rawValidationData ;
+    beam:use res:rawCarData .
+
+res:featureEngineeringAndEncoding a beam:Engineer ;
+    rdfs:label "Feature Engineering and Encoding"@en ;
+    beam:produce res:preparedTestData,
+        res:preparedTrainData,
+        res:preparedValidationData ;
+    beam:use res:rawTestData,
+        res:rawTrainData,
+        res:rawValidationData .
+
+# ====== BEGIN notebook bindings (managed by project2nb.py) ======
+# Stakeholder code written back from the notebook by project2nb.py to-ttl.
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sc: <https://schema.org/> .
+
+res:dataIngestionAndExploration_code a sc:SoftwareSourceCode, prov:Plan ;
+    bi:implements res:dataIngestionAndExploration ;
+    bi:cellRole "process" ;
+    sc:text "raw_car_data = None  # TODO: value of res:rawCarData (beam:Data)\n# Optional: s.note(\"why this step is done this way\") adds your remark to the trace\n# Optional: s.associatedWith(\"res:student_a\") records who did this run\n\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ns.associatedWith(\"res:student_b\")\n\ns.note(\n    \"Step Summary: Loads the raw dataset from data.csv into raw_car_data \"\n    \"(triggering automatic schema and statistical profiling), inspects data types, missing values, exact duplicates, \"\n    \"summary statistics, category distributions, and Pearson correlations with MSRP, generates a 4-panel diagnostic \"\n    \"EDA figure, and documents key findings, data quality issues, bias risks, and preparation plans (2a-2g).\"\n)\n\n# 1. Load dataset (triggers automatic Croissant & DQV Data Profile logging on raw_car_data)\nraw_car_data = pd.read_csv(car_features_csv)\nprint(f\"Shape: {raw_car_data.shape[0]:,} rows x {raw_car_data.shape[1]} columns\\n\")\n\n# 2. Data types, missing values, duplicates, and basic statistics (2a - 2c)\nsummary = pd.DataFrame({\n    \"dtype\": raw_car_data.dtypes,\n    \"missing\": raw_car_data.isna().sum(),\n    \"missing_%\": (raw_car_data.isna().mean() * 100).round(2),\n    \"n_unique\": raw_car_data.nunique(),\n})\nprint(\"--- Schema & Missing Values ---\")\nprint(summary, \"\\n\")\n\nn_dups = raw_car_data.duplicated().sum()\nprint(f\"Exact duplicate rows: {n_dups} ({n_dups / len(raw_car_data) * 100:.2f}%)\\n\")\n\nprint(\"--- Numeric Summary ---\")\nprint(raw_car_data.describe().round(2), \"\\n\")\n\nprint(\"--- Top 10 Makes ---\")\nprint(raw_car_data[\"Make\"].value_counts().head(10), \"\\n\")\n\nprint(\"--- Vehicle Styles ---\")\nprint(raw_car_data[\"Vehicle Style\"].value_counts(), \"\\n\")\n\n# 3. Correlation with target MSRP\nnum_cols = raw_car_data.select_dtypes(include=[np.number])\nprint(\"--- Correlation with MSRP ---\")\nprint(num_cols.corr()[\"MSRP\"].sort_values(ascending=False).round(3), \"\\n\")\n\n# 4. Visual exploration (2d) - saved as PNGs for the LaTeX report and shown inline\nfig, axes = plt.subplots(2, 2, figsize=(13, 9))\n\n# Plot A: Raw MSRP distribution (shows extreme right-skew)\naxes[0, 0].hist(raw_car_data[\"MSRP\"], bins=60, color=\"#2b5c8f\", edgecolor=\"white\")\naxes[0, 0].set_title(\"Distribution of MSRP (USD)\")\naxes[0, 0].set_xlabel(\"MSRP (USD)\")\naxes[0, 0].set_ylabel(\"Count\")\n\n# Plot B: Log10(MSRP) distribution\naxes[0, 1].hist(np.log10(raw_car_data[\"MSRP\"]), bins=40, color=\"#3a8f6e\", edgecolor=\"white\")\naxes[0, 1].set_title(\"Distribution of log10(MSRP)\")\naxes[0, 1].set_xlabel(\"log10(MSRP)\")\naxes[0, 1].set_ylabel(\"Count\")\n\n# Plot C: Engine HP vs. MSRP\naxes[1, 0].scatter(raw_car_data[\"Engine HP\"], raw_car_data[\"MSRP\"], alpha=0.25, s=12, color=\"#8f3a5c\")\naxes[1, 0].set_title(\"Engine HP vs. MSRP\")\naxes[1, 0].set_xlabel(\"Engine HP\")\naxes[1, 0].set_ylabel(\"MSRP (USD)\")\n\n# Plot D: Top 12 Makes (Representation imbalance check)\ntop_makes = raw_car_data[\"Make\"].value_counts().head(12)\naxes[1, 1].barh(top_makes.index[::-1], top_makes.values[::-1], color=\"#d9822b\")\naxes[1, 1].set_title(\"Top 12 Vehicle Makes (Sample Count)\")\naxes[1, 1].set_xlabel(\"Number of Records\")\n\nplt.tight_layout()\nplt.savefig(\"eda_overview.png\", dpi=150)\nplt.show()\n\ns.note(\n    \"2a - Attributes & Semantics: 11,914 records and 16 attributes (8 numeric, 8 categorical/text). \"\n    \"Target variable is MSRP (Manufacturer's Suggested Retail Price in USD). Predictors cover technical engine specs \"\n    \"(Engine HP in hp, Engine Cylinders, Engine Fuel Type), fuel economy (city mpg and highway MPG in miles per gallon), \"\n    \"vehicle configuration (Year 1990-2017, Transmission Type, Driven_Wheels, Number of Doors, Vehicle Size, Vehicle Style), \"\n    \"and brand/market metadata (Make: 48 brands, Model: 915 models, Market Category: 71 combinations, Popularity index).\"\n)\n\ns.note(\n    \"2b - Statistical Properties & Correlations: Target MSRP is strongly right-skewed (mean $40,594.74 vs. median $29,995.00, \"\n    \"std $60,109.10, IQR $21,000.00-$42,231.25, min $2,000.00, max $2,065,902.00). Numeric predictors show wide ranges: \"\n    \"Engine HP (mean 249.39, median 227.00, range 55-1,001 hp) and Year (mean 2010.38, median 2015, range 1990-2017). \"\n    \"Strongest linear correlations with MSRP are Engine HP (r = 0.662), Engine Cylinders (r = 0.531), and Year (r = 0.228), \"\n    \"while fuel efficiency correlates negatively (highway MPG r = -0.160, city mpg r = -0.158).\"\n)\n\ns.note(\n    \"2c - Data Quality Issues: (1) Missing values occur in Market Category (3,742 rows / 31.41%), Engine HP (69 / 0.58%), \"\n    \"Engine Cylinders (30 / 0.25%), Number of Doors (6 / 0.05%), and Engine Fuel Type (3 / 0.03%). \"\n    \"(2) 715 exact duplicate rows (6.00%) inflate sample counts and risk train-test leakage if not deduplicated prior to splitting. \"\n    \"(3) Domain anomalies: Over 1,200 pre-2001 entries sit at an artificial $2,000 MSRP floor; Engine Cylinders = 0 reflects electric \"\n    \"vehicles (EVs) rather than errors; and extreme MPG values (highway MPG up to 354, city mpg up to 137) represent EV MPGe ratings \"\n    \"that distort combustion fuel-economy scales.\"\n)\n\ns.note(\n    \"2d - Visual Exploration & Rationale: Four diagnostic plots were generated to guide preprocessing and modeling: \"\n    \"(1) Raw MSRP histogram reveals extreme right-skewness with a long tail up to $2.07M, showing why standard MSE loss would be dominated by luxury outliers; \"\n    \"(2) log10(MSRP) histogram was plotted to check whether a log-transformation normalizes the target—confirming an approximately bell-shaped distribution around 10^4.48 (~$30k) plus a distinct secondary spike at log10(2000) = 3.30; \"\n    \"(3) Engine HP vs. MSRP scatter plot visualizes the strongest predictor (r = 0.662), revealing a non-linear exponential price curve and fanning heteroscedasticity at high horsepower (>500 hp); \"\n    \"(4) Top 12 Makes bar chart quantifies severe class imbalance across the 48 brands (Chevrolet: 1,123 vs. niche brands with <10 records).\"\n)\n\ns.note(\n    \"2e - Ethical & Bias Assessment: The dataset contains purely technical vehicle specifications and no personally identifiable information (PII). \"\n    \"However, empirical counts confirm substantial representation bias (ISO/IEC 24027): mass-market brands (Chevrolet 1,123, Ford 881, VW 809) \"\n    \"and common styles (Sedan 3,048, 4dr SUV 2,488) dominate over niche segments (e.g., Convertible SUV: 29). Additionally, Market Category is \"\n    \"systematically missing (31.41%) for standard non-luxury vehicles (MNAR). This empirically validates our risk ratings: High likelihood/High impact \"\n    \"for Subgroup Pricing Bias and Medium likelihood/Medium impact for Systematic Over-/Under-Pricing Bias.\"\n)\n\ns.note(\n    \"2f - Risks & Domain Questions: Key unresolved questions for automotive domain experts: \"\n    \"(1) Whether the $2,000 MSRP floor on 1990s vehicles represents a dataset truncation/placeholder artifact or depreciated market values, \"\n    \"which determines if pre-2001 records should be filtered out for modern MSRP estimation; \"\n    \"(2) Whether ultra-luxury supercars (MSRP > $500k, up to $2.07M) should be excluded as out-of-scope collector vehicles or retained via log-target modeling; \"\n    \"(3) Whether MPGe ratings (highway MPG > 100) should be separated from conventional MPG features.\"\n)\n\ns.note(\n    \"2g - Planned Data Preparation: (1) Deduplicate the 715 exact duplicate rows (leaving 11,199 unique rows) before splitting to prevent data leakage; \"\n    \"(2) Address the artificial $2,000 MSRP floor and extreme outliers based on domain scoping; \"\n    \"(3) Perform a reproducible 70/15/15 train/validation/test split; \"\n    \"(4) Fit missing-value imputers strictly on training data (median/group imputation for Engine HP, Cylinders, Doors; mode for Fuel Type) \"\n    \"and map missing Market Category values to an explicit 'Standard/None' category; \"\n    \"(5) Engineer domain features (e.g., Vehicle_Age, Is_Electric flag, MPGe handling) and encode categorical features without leakage.\"\n)" .
+
+res:initialDataCollection_code a sc:SoftwareSourceCode, prov:Plan ;
+    bi:implements res:initialDataCollection ;
+    bi:cellRole "data_collection" ;
+    sc:text "# pass\n# Optional: s.note(\"what you know about the data\") adds your remark to the dataset file\n# Optional: s.associatedWith(\"res:student_a\") records who did this run\n\ns.use_file(\"data.csv\")\ns.associatedWith(\"res:student_b\") \n" .
+
+# ====== END notebook bindings ======
